@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<title>Don Rulis cumple 90 🎉</title>
+<meta name="theme-color" content="#FFF6EC">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📷</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="gate" class="gate">
+  <div class="picado" aria-hidden="true"></div>
+  <form id="gateForm" class="gate-card" autocomplete="on">
+    <div class="stack" aria-hidden="true"><span></span><span></span><span class="cake">🎂</span></div>
+    <h1>Don Rulis <span class="hand">cumple 90</span></h1>
+    <p class="lead">Estamos armando un video con sus fotos. ¿Nos ayudas a saber <strong>de qué año</strong> es cada una y <strong>qué estaba pasando</strong>?</p>
+    <label for="pw">Contraseña</label>
+    <input id="pw" name="password" type="password" autocomplete="current-password" required>
+    <p id="gateError" class="error" role="alert" hidden>Esa contraseña no es correcta. Revisa mayúsculas y minúsculas.</p>
+    <button id="gateBtn" class="btn primary" type="submit">Ver las fotos</button>
+  </form>
+</main>
+
+<div id="app" hidden>
+  <div class="picado small" aria-hidden="true"></div>
+  <header class="hero">
+    <img id="avatar" class="avatar" alt="">
+    <div>
+      <h1 class="title">Don Rulis <span class="hand">cumple 90</span></h1>
+      <p id="progress" class="sub"></p>
+      <div class="meter" aria-hidden="true"><span id="meterFill"></span></div>
+    </div>
+  </header>
+  <div class="bar">
+    <div class="bar-inner">
+      <div class="seg" role="radiogroup" aria-label="Mostrar">
+        <button type="button" role="radio" data-filter="all" aria-checked="true">Todas</button>
+        <button type="button" role="radio" data-filter="missing" aria-checked="false">Sin año</button>
+        <button type="button" role="radio" data-filter="done" aria-checked="false">Con año</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="intro">
+    <p>👆 Toca una foto para decirnos <strong>el año</strong> (aunque sea aproximado), <strong>quién sale</strong>, <strong>dónde fue</strong> y <strong>la historia</strong> detrás. Puedes agregar algo aunque alguien ya haya escrito: entre todos armamos el contexto completo.</p>
+    <p id="offline" class="warn" hidden></p>
+  </section>
+
+  <div id="grid" class="grid"></div>
+  <p id="empty" class="empty" hidden>¡No hay fotos en esta lista! Elige “Todas” para verlas todas.</p>
+</div>
+
+<dialog id="viewer" aria-labelledby="vTitle">
+  <div class="v-wrap">
+    <div class="v-top">
+      <button type="button" class="icon-btn" id="vClose" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <h2 id="vTitle">Foto</h2>
+      <div class="v-nav">
+        <button type="button" class="icon-btn" id="vPrev" aria-label="Foto anterior">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="vNext" aria-label="Foto siguiente">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="v-body">
+      <figure class="v-photo"><img id="vImg" alt=""></figure>
+
+      <div class="v-side">
+        <section class="card">
+          <h3>📌 Lo que ya sabemos</h3>
+          <dl id="vKnown" class="known"></dl>
+        </section>
+
+        <section class="card" id="vContribWrap">
+          <h3>💬 Lo que ha escrito la familia</h3>
+          <ul id="vContrib" class="contrib"></ul>
+        </section>
+
+        <form id="vForm" class="card form" novalidate>
+          <h3>✍️ Agrega lo que sepas</h3>
+          <div class="row2">
+            <div class="field">
+              <label for="fAnio">Año</label>
+              <input id="fAnio" type="number" inputmode="numeric" min="1900" max="2026" placeholder="Ej. 1975">
+            </div>
+            <div class="field check">
+              <input id="fAprox" type="checkbox">
+              <label for="fAprox">Es aproximado</label>
+            </div>
+          </div>
+          <div class="field">
+            <label for="fFecha">Fecha exacta u ocasión <span class="opt">(opcional)</span></label>
+            <input id="fFecha" type="text" maxlength="60" placeholder="Ej. Navidad, 15 de mayo, boda de…">
+          </div>
+          <div class="field">
+            <label for="fDesc">¿Qué estaba pasando? Cuéntanos la historia</label>
+            <textarea id="fDesc" rows="4" maxlength="3000"></textarea>
+          </div>
+          <div class="field">
+            <label for="fPersonas">¿Quién sale en la foto? <span class="opt">(de izquierda a derecha si puedes)</span></label>
+            <textarea id="fPersonas" rows="2" maxlength="1000"></textarea>
+          </div>
+          <div class="field">
+            <label for="fLugar">¿Dónde fue? <span class="opt">(opcional)</span></label>
+            <input id="fLugar" type="text" maxlength="200" placeholder="Ej. Delicias, Chihuahua">
+          </div>
+          <div class="field">
+            <label for="fNombre">Tu nombre</label>
+            <input id="fNombre" type="text" maxlength="80" autocomplete="name" placeholder="Para saber quién lo escribió">
+          </div>
+          <p id="fError" class="error" role="alert" hidden></p>
+          <button id="fSave" class="btn primary" type="submit">Guardar mi recuerdo 💛</button>
+          <p id="fOk" class="ok" role="status" hidden>¡Gracias! Ya quedó guardado.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
